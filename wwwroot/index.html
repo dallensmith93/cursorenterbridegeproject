@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>EnterBridge Procurement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">EB</span>
+        <div>
+          <h1>Procurement</h1>
+          <p class="tagline">Browse products, capture prices, submit orders</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card" aria-labelledby="create-heading">
+      <div class="card-head">
+        <h2 id="create-heading">New order</h2>
+        <p class="card-sub">Add line items, then submit. Price is locked at submit time.</p>
+      </div>
+
+      <div class="field-grid">
+        <label class="field">
+          <span class="field-label">Submitted by</span>
+          <input id="submittedBy" type="text" autocomplete="name" placeholder="Your name" />
+        </label>
+        <div class="field field-actions">
+          <span class="field-label">Catalog</span>
+          <button type="button" class="btn btn-secondary" id="loadProductsBtn">Refresh products</button>
+        </div>
+      </div>
+
+      <div class="divider" role="presentation"></div>
+
+      <div class="field-grid field-grid-2">
+        <label class="field">
+          <span class="field-label">Product</span>
+          <select id="productsSelect" aria-label="Select product"></select>
+        </label>
+        <label class="field field-narrow">
+          <span class="field-label">Qty</span>
+          <input id="qtyInput" type="number" min="1" step="1" value="1" inputmode="numeric" />
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="addItemBtn">Add to order</button>
+        <button type="button" class="btn btn-ghost" id="priceTrendBtn">84-day price trend</button>
+      </div>
+
+      <div id="trendText" class="trend-banner" role="status" aria-live="polite"></div>
+
+      <div class="draft-section">
+        <h3 class="section-title">Line items</h3>
+        <div id="draftEmpty" class="empty-state">No items yet. Pick a product and tap Add to order.</div>
+        <ul id="draftItems" class="draft-list" hidden></ul>
+      </div>
+
+      <div class="card-footer">
+        <button type="button" class="btn btn-primary btn-lg" id="submitOrderBtn">Submit order</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="orders-heading">
+      <div class="card-head card-head-row">
+        <div>
+          <h2 id="orders-heading">Orders</h2>
+          <p class="card-sub">Review line items (approve, reject, or adjust quantity).</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="refreshOrdersBtn">Refresh</button>
+      </div>
+      <div id="orders" class="orders-list"></div>
+      <div id="ordersEmpty" class="empty-state">No orders yet. Submit one above.</div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
